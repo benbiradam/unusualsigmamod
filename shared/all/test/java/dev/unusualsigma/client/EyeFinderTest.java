@@ -9,9 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EyeFinderTest {
-    private static final int SKIN = 0xFFE0AC88, HAIR = 0xFF2A1A12, WHITE = 0xFFFFFFFF, BLUE = 0xFF3050C0;
+    private static final int SKIN = 0xFFE0AC88, HAIR = 0xFF2A1A12, WHITE = 0xFFFFFFFF, BLUE = 0xFF3050C0, DARK_BLUE = 0xFF20357F;
 
-    /** Rows of the 8x8 face: s = skin, h = hair, w = white, b = blue, . = nothing. */
+    /** Rows of the 8x8 face: s = skin, h = hair, w = white, b = blue, d = dark blue, . = nothing. */
     private static int[] skin(int scale, int faceX, String... rows) {
         int size = 64 * scale;
         int[] pixels = new int[size * size];
@@ -28,6 +28,7 @@ class EyeFinderTest {
                     case 'h' -> HAIR;
                     case 'w' -> WHITE;
                     case 'b' -> BLUE;
+                    case 'd' -> DARK_BLUE;
                     default -> 0;
                 };
                 pixels[(8 * scale + y) * 64 * scale + faceX * scale + x] = color;
@@ -55,6 +56,12 @@ class EyeFinderTest {
     void findsTallEyesInHdSkins() {
         EyeFinder.Eyes eyes = EyeFinder.find(skin(4, 8, "hhhhhhhh", "hhhhhhhh", "hhsshhss", "ssssssss", "sbssssbs", "sbssssbs", "ssssssss", "ssssssss"), 256, 256, HAIR);
         assertEquals(cells(1, 4, 6, 4, 1, 5, 6, 5), eyes.cells());
+    }
+
+    @Test
+    void shadedEyesGlowCompletely() {
+        EyeFinder.Eyes eyes = EyeFinder.find(skin(1, 8, "hhhhhhhh", "hhhhhhhh", "hhsshhss", "ssssssss", "swdssdws", "swbssbws", "ssssssss", "ssssssss"), 64, 64, HAIR);
+        assertEquals(cells(2, 4, 5, 4, 2, 5, 5, 5), eyes.cells());
     }
 
     @Test

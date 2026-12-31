@@ -55,7 +55,7 @@ final class EyeFinder {
         long cells = 0L;
         for (int row = Math.max(3, bestRow - 1); row <= Math.min(5, bestRow + 1); row++) { // tall eyes
             int right = face[row * 8 + bestColumn], left = face[row * 8 + 7 - bestColumn];
-            boolean same = distance(right, iris) < DIFFERENT && distance(left, iris) < DIFFERENT
+            boolean same = sameHue(right, iris) && sameHue(left, iris)
                     && distance(right, skin) >= DIFFERENT && distance(right, hair) >= DIFFERENT;
             if (row == bestRow || same) cells |= 1L << row * 8 + bestColumn | 1L << row * 8 + 7 - bestColumn;
         }
@@ -110,11 +110,23 @@ final class EyeFinder {
                 + Math.abs((a & 255) - (b & 255));
     }
 
+    /** Many skins shade the eyes, so a lighter or darker tone of the same colour still counts. */
+    private static boolean sameHue(int a, int b) {
+        int maxA = Math.max(a >> 16 & 255, Math.max(a >> 8 & 255, a & 255));
+        int maxB = Math.max(b >> 16 & 255, Math.max(b >> 8 & 255, b & 255));
+        if (maxA < 50 || maxB < 50) return distance(a, b) < DIFFERENT;
+        return distance(a, b) < 3 * DIFFERENT && distance(brighten(a, maxA), brighten(b, maxB)) < DIFFERENT;
+    }
+
+    private static int brighten(int c, int max) {
+        return (c >> 16 & 255) * 255 / max << 16 | (c >> 8 & 255) * 255 / max << 8 | (c & 255) * 255 / max;
+    }
+
     /** The same colour as bright as possible. Black, grey and brown eyes shine like a real cat's. */
     private static int glow(int c) {
         int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
         int max = Math.max(r, Math.max(g, b)), min = Math.min(r, Math.min(g, b));
         if (max < 60 || max - min < max / 4 || r == max && b == min && r < 170) return EYESHINE;
-        return r * 255 / max << 16 | g * 255 / max << 8 | b * 255 / max;
+        return brighten(c, max);
     }
 }

@@ -3,7 +3,7 @@
 **You are the catgirl now.** A small, fast and open source Minecraft mod for Fabric that gives you cat ears, a tail,
 whiskers and the instincts that come with them.
 
-![Five players with cat ears, whiskers and tails in their own hair colours, under cherry trees](docs/catgirls.png)
+![Three catgirls under cherry trees, half in daylight and half at night with glowing eyes](docs/thumbnail.png)
 
 ## What you get
 
@@ -19,6 +19,8 @@ whiskers and the instincts that come with them.
 - **Raw food.** Raw meat and fish fill you up much more, and raw chicken never makes you sick.
 - **Meowing.** Obviously.
 
+![Five players with ears, whiskers and tails in the hair colours of their skins](docs/catgirls.png)
+
 ![The same players at night, with glowing eyes](docs/night.png)
 
 ![The ears and tails bouncing while the players hop and turn](docs/jiggle.gif)
@@ -32,9 +34,9 @@ whiskers and the instincts that come with them.
 
 | Minecraft | File |
 |---|---|
-| 1.20.1 | `unusualsigmamod-1.0.0-mc1.20.1.jar` |
-| 1.21.1 | `unusualsigmamod-1.0.0-mc1.21.1.jar` |
-| 1.21.2 | `unusualsigmamod-1.0.0-mc1.21.2.jar` |
+| 1.20.1 | `unusualsigmamod-…-mc1.20.1.jar` |
+| 1.21.1 | `unusualsigmamod-…-mc1.21.1.jar` |
+| 1.21.2 | `unusualsigmamod-…-mc1.21.2.jar` |
 
 **Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
 tail, but the abilities are off.
