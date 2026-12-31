@@ -1,0 +1,82 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
+// Packs every version of the mod into one jar:
+//   Fabric            a wrapper around the normal Fabric jars, the loader picks the one that fits
+//   Forge, NeoForge   one renamed copy of the code per version, dev.unusualcatgirl.boot starts the right one
+
+apply plugin: 'java'
+apply plugin: 'com.gradleup.shadow'
+
+version = mod_version
+base { archivesName = 'unusualcatgirlmod' }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.minecraftforge.net/' } }
+        filter { includeGroupByRegex 'net\\.minecraftforge.*' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.neoforged.net/releases' } }
+        filter { includeGroupByRegex 'net\\.neoforged.*' }
+    }
+}
+
+// NeoForge itself needs Java 21, but this code must also load on Java 17.
+configurations.compileClasspath.attributes {
+    attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 21)
+}
+
+dependencies {
+    compileOnly('net.minecraftforge:javafmllanguage:1.20.1-47.4.32') { transitive = false }
+    compileOnly('net.minecraftforge:fmlloader:1.20.1-47.4.32') { transitive = false }
+    compileOnly('net.neoforged.fancymodloader:loader:4.0.46') { transitive = false }
+    compileOnly('net.neoforged:bus:8.0.5') { transitive = false }
+    compileOnly('net.neoforged:mergetool:2.0.0:api') { transitive = false }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17 // Forge 1.20.1 runs on Java 17
+    options.encoding = 'UTF-8'
+}
+
+def jarOf = { String module ->
+    rootProject.file("versions/$module/build/libs/unusualcatgirlmod-${mod_version}-${module}.jar")
+}
+
+def renamed = ['forge-1.20.1', 'forge-1.21.1', 'neoforge-1.21.1', 'neoforge-1.21.2'].collect { module ->
+    def name = module.replaceAll('[-.]', '_')
+    tasks.register("rename_$name", ShadowJar) {
+        dependsOn ":versions:$module:assemble"
+        from { zipTree(jarOf(module)) }
+        include 'dev/**'
+        exclude '**/Standalone*.class'
+        relocate 'dev.unusualcatgirl', "dev.unusualcatgirl.$name"
+        destinationDirectory = layout.buildDirectory.dir('renamed')
+        archiveFileName = "${name}.jar"
+        configurations = []
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching(['fabric.mod.json', 'META-INF/*.toml']) { expand version: project.version }
+}
+
+jar {
+    renamed.each { task -> from(task.map { zipTree(it.archiveFile) }) { include 'dev/**' } }
+    from(rootProject.file('shared/all/main/resources'))
+    // The item tag folder has another name since 1.21. Both can be there.
+    from(rootProject.file('shared/1.20.1/main/resources'))
+    from(rootProject.file('shared/1.21/main/resources'))
+    ['fabric-1.20.1', 'fabric-1.21.1', 'fabric-1.21.2'].each { module ->
+        dependsOn ":versions:$module:assemble"
+        from({ jarOf(module) }) {
+            into 'META-INF/jars'
+            rename { "${module}.jar" }
+        }
+    }
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE_unusualcatgirlmod' } }
+    from(rootProject.file('CREDITS.md')) { rename { 'CREDITS_unusualcatgirlmod.md' } }
+}
+
+shadowJar.enabled = false

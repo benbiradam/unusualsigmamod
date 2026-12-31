@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/benbiradam/unusualsigmamod/issues"
+
+[[mods]]
+modId = "unusualcatgirlmod"
+version = "${version}"
+displayName = "Unusual Catgirl Mod"
+displayURL = "https://github.com/benbiradam/unusualsigmamod"
+logoFile = "assets/unusualcatgirlmod/icon.png"
+authors = "benbiradam"
+description = "You are the catgirl now :3 Bouncy ears and tail in your own hair colour, glowing eyes, night vision, biting and raw food."
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.unusualcatgirlmod]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.unusualcatgirlmod]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1],[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

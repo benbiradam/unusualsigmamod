@@ -24,4 +24,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: jars
-          path: versions/*/build/libs/*.jar
+          path: |
+            universal/build/libs/*.jar
+            versions/*/build/libs/*.jar

@@ -2,14 +2,12 @@ package dev.unusualcatgirl;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-@Mod(UnusualCatgirlMod.ID)
 public final class NeoForgeEntry {
     public NeoForgeEntry(IEventBus modEvents) {
         UnusualCatgirlMod.init();

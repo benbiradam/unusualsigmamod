@@ -35,16 +35,17 @@ whiskers and the instincts that come with them.
 
 1. Install your mod loader: [Fabric](https://fabricmc.net/use/installer/), [Forge](https://files.minecraftforge.net/) or
    [NeoForge](https://neoforged.net/).
-2. Download the file for your loader and Minecraft version:
+2. Download **[unusualcatgirlmod-1.2.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.2.1.jar)**. It is one file for
+   everything, and it finds out by itself where it is running:
 
    | Minecraft | Fabric | Forge | NeoForge |
    |---|---|---|---|
-   | 1.20.1 | [Download](../../raw/main/downloads/fabric/unusualcatgirlmod-1.2.0-fabric-1.20.1.jar) | [Download](../../raw/main/downloads/forge/unusualcatgirlmod-1.2.0-forge-1.20.1.jar) | [Use the Forge file](../../raw/main/downloads/forge/unusualcatgirlmod-1.2.0-forge-1.20.1.jar) |
-   | 1.21.1 | [Download](../../raw/main/downloads/fabric/unusualcatgirlmod-1.2.0-fabric-1.21.1.jar) | [Download](../../raw/main/downloads/forge/unusualcatgirlmod-1.2.0-forge-1.21.1.jar) | [Download](../../raw/main/downloads/neoforge/unusualcatgirlmod-1.2.0-neoforge-1.21.1.jar) |
-   | 1.21.2 | [Download](../../raw/main/downloads/fabric/unusualcatgirlmod-1.2.0-fabric-1.21.2.jar) | Forge has no 1.21.2 | [Download](../../raw/main/downloads/neoforge/unusualcatgirlmod-1.2.0-neoforge-1.21.2.jar) |
+   | 1.20.1 | yes | yes | yes |
+   | 1.21.1 | yes | yes | yes |
+   | 1.21.2 | yes | Forge has no 1.21.2 | yes |
 
 3. Only on Fabric: also download [Fabric API](https://modrinth.com/mod/fabric-api) for your version.
-4. Put the files in your `mods` folder.
+4. Put it in your `mods` folder.
 
 **Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
 tail, but the abilities are off.
@@ -88,8 +89,9 @@ You need Java 21. Gradle downloads Java 17 for Forge 1.20.1 by itself.
 ./gradlew build
 ```
 
-The files are in `versions/<loader>-<minecraft version>/build/libs/`. Most of the code is in `shared/all`. The other
-folders in `shared` hold the few classes that differ between loaders and Minecraft versions.
+The file for every loader and version is `universal/build/libs/unusualcatgirlmod-<version>.jar`. The files for only one
+of them are in `versions/<loader>-<minecraft version>/build/libs/`. Most of the code is in `shared/all`. The other folders
+in `shared` hold the few classes that differ between loaders and Minecraft versions.
 
 Bug reports and pull requests are welcome :3 You can also find us on [Discord](https://discord.gg/43WDT2afFk).
 

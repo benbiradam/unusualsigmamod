@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "unusualcatgirlmod_universal",
+  "version": "${version}",
+  "name": "Unusual Catgirl Mod (all versions)",
+  "description": "Contains Unusual Catgirl Mod for several Minecraft versions. Fabric loads the one that fits.",
+  "authors": ["benbiradam"],
+  "contact": { "homepage": "https://github.com/benbiradam/unusualsigmamod" },
+  "license": "MIT",
+  "icon": "assets/unusualcatgirlmod/icon.png",
+  "environment": "*",
+  "jars": [
+    { "file": "META-INF/jars/fabric-1.20.1.jar" },
+    { "file": "META-INF/jars/fabric-1.21.1.jar" },
+    { "file": "META-INF/jars/fabric-1.21.2.jar" }
+  ],
+  "depends": {
+    "minecraft": ["1.20.1", "1.21.1", "1.21.2"],
+    "unusualcatgirlmod": "*"
+  },
+  "custom": {
+    "modmenu": { "badges": ["library"], "parent": "unusualcatgirlmod" }
+  }
+}

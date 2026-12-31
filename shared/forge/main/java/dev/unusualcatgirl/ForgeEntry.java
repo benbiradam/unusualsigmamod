@@ -9,12 +9,10 @@ import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
-@Mod(UnusualCatgirlMod.ID)
 public final class ForgeEntry {
     @SuppressWarnings("removal") // the replacement does not exist in older Forge builds and in NeoForge 1.20.1
     public ForgeEntry() {

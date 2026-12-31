@@ -3,10 +3,11 @@ plugins {
     id 'net.neoforged.moddev' version "${moddev_version}" apply false
     id 'net.neoforged.moddev.legacyforge' version "${moddev_version}" apply false
     id 'net.minecraftforge.gradle' version "${forgegradle_version}" apply false
+    id 'com.gradleup.shadow' version "${shadow_version}" apply false
 }
 
 subprojects {
-    if (!project.file('gradle.properties').exists()) return // the empty ":versions" parent
+    if (!project.file('gradle.properties').exists()) return // the empty ":versions" parent and ":universal"
 
     def loader = project.property('loader')
     def oldForge = loader == 'forge' && minecraft_version == '1.20.1'
@@ -113,8 +114,14 @@ subprojects {
         filesMatching(['fabric.mod.json', '*.mixins.json', 'META-INF/*.toml', 'pack.mcmeta']) { expand props }
     }
 
+    // The libraries of 1.21 need Java 21, although our own classes are built for 17 (see below).
+    configurations.matching { it.name.endsWith('ompileClasspath') || it.name.endsWith('untimeClasspath') }.configureEach {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, java_version as int) }
+    }
+
     tasks.withType(JavaCompile).configureEach {
-        options.release = java_version as int
+        // Java 17 everywhere: Forge 1.20.1 looks at every class in the universal jar.
+        options.release = 17
         options.encoding = 'UTF-8'
     }
 
