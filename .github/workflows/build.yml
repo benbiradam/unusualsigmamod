@@ -15,7 +15,10 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          # the last one is the default, Forge 1.20.1 also needs 17
+          java-version: |
+            17
+            21
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build
       - uses: actions/upload-artifact@v4

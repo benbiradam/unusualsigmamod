@@ -6,7 +6,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-74409C" alt="MIT license"></a>
 </p>
 
-**You are the catgirl now.** A small, fast and open source Minecraft mod for Fabric that gives you cat ears, a tail,
+**You are the catgirl now.** A small, fast and open source Minecraft mod for Fabric, Forge and NeoForge that gives you cat ears, a tail,
 whiskers and the instincts that come with them.
 
 ![Three catgirls under cherry trees, half in daylight and half at night with glowing eyes](docs/thumbnail.png)
@@ -23,7 +23,7 @@ whiskers and the instincts that come with them.
 - **Cat eyes.** Night vision that you can switch on and off.
 - **Biting.** Nom players, villagers and mobs, including mobs from other mods. There is a death message for it.
 - **Raw food.** Raw meat and fish fill you up much more, and raw chicken never makes you sick.
-- **Meowing.** Obviously.
+- **Meowing.** Obviously. All cat sounds are recordings of real cats, see [CREDITS](CREDITS.md).
 
 ![Five players with ears, whiskers and tails in the hair colours of their skins](docs/catgirls.png)
 
@@ -33,17 +33,18 @@ whiskers and the instincts that come with them.
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version.
-2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for your version.
-3. Download the mod:
+1. Install your mod loader: [Fabric](https://fabricmc.net/use/installer/), [Forge](https://files.minecraftforge.net/) or
+   [NeoForge](https://neoforged.net/).
+2. Download the file for your loader and Minecraft version:
 
-   | Minecraft | Download |
-   |---|---|
-   | 1.20.1 | [unusualcatgirlmod-1.1.1-mc1.20.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.1-mc1.20.1.jar) |
-   | 1.21.1 | [unusualcatgirlmod-1.1.1-mc1.21.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.1-mc1.21.1.jar) |
-   | 1.21.2 | [unusualcatgirlmod-1.1.1-mc1.21.2.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.1-mc1.21.2.jar) |
+   | Minecraft | Fabric | Forge | NeoForge |
+   |---|---|---|---|
+   | 1.20.1 | [Download](../../raw/main/downloads/fabric/unusualcatgirlmod-1.2.0-fabric-1.20.1.jar) | [Download](../../raw/main/downloads/forge/unusualcatgirlmod-1.2.0-forge-1.20.1.jar) | [Use the Forge file](../../raw/main/downloads/forge/unusualcatgirlmod-1.2.0-forge-1.20.1.jar) |
+   | 1.21.1 | [Download](../../raw/main/downloads/fabric/unusualcatgirlmod-1.2.0-fabric-1.21.1.jar) | [Download](../../raw/main/downloads/forge/unusualcatgirlmod-1.2.0-forge-1.21.1.jar) | [Download](../../raw/main/downloads/neoforge/unusualcatgirlmod-1.2.0-neoforge-1.21.1.jar) |
+   | 1.21.2 | [Download](../../raw/main/downloads/fabric/unusualcatgirlmod-1.2.0-fabric-1.21.2.jar) | Forge has no 1.21.2 | [Download](../../raw/main/downloads/neoforge/unusualcatgirlmod-1.2.0-neoforge-1.21.2.jar) |
 
-4. Put both files in your `mods` folder.
+3. Only on Fabric: also download [Fabric API](https://modrinth.com/mod/fabric-api) for your version.
+4. Put the files in your `mods` folder.
 
 **Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
 tail, but the abilities are off.
@@ -72,24 +73,23 @@ Servers can change the speed bonus, the lost hearts, the bite damage and cooldow
 ## For modders and modpacks
 
 - **Works with modded mobs.** Anything that is a living entity can be bitten.
-- **Works with protection mods.** Every bite goes through Fabric's `AttackEntityCallback` first, and PvP and team rules
-  apply.
+- **Works with protection mods.** Every bite first asks the loader's own attack event, and PvP and team rules apply.
 - **Works with modded food.** Add items to the `unusualcatgirlmod:raw_food` item tag. The common raw meat and fish tags are
   already included.
-- **One mixin**, and it wraps the original method instead of replacing it.
+- **Almost no mixins.** One on Fabric, which wraps the original method instead of replacing it. None on Forge and NeoForge.
 - **Light.** The physics uses fixed arrays and creates no garbage. A skin is read twice in total, never per frame.
   Players more than 64 blocks away cost nothing.
 
 ## Build it yourself
 
-You need Java 21.
+You need Java 21. Gradle downloads Java 17 for Forge 1.20.1 by itself.
 
 ```
 ./gradlew build
 ```
 
-The files are in `versions/<minecraft version>/build/libs/`. Most of the code is in `shared/all`. The other folders in
-`shared` hold the few classes that differ between Minecraft versions.
+The files are in `versions/<loader>-<minecraft version>/build/libs/`. Most of the code is in `shared/all`. The other
+folders in `shared` hold the few classes that differ between loaders and Minecraft versions.
 
 Bug reports and pull requests are welcome :3 You can also find us on [Discord](https://discord.gg/43WDT2afFk).
 
