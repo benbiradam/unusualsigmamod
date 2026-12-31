@@ -13,5 +13,8 @@
   "message.unusualcatgirlmod.bad_color": "That is not a colour :( Try something like #ff88cc",
   "message.unusualcatgirlmod.no_server": "This server doesn't have the mod, so no nibbling here :(",
   "death.attack.unusualcatgirlmod.bite": "%1$s got nommed by %2$s :3",
-  "death.attack.unusualcatgirlmod.bite.item": "%1$s got nommed by %2$s, who was also holding %3$s :3"
+  "death.attack.unusualcatgirlmod.bite.item": "%1$s got nommed by %2$s, who was also holding %3$s :3",
+  "subtitles.unusualcatgirlmod.meow": "Catgirl meows",
+  "subtitles.unusualcatgirlmod.bite": "Catgirl bites",
+  "subtitles.unusualcatgirlmod.happy": "Happy catgirl"
 }

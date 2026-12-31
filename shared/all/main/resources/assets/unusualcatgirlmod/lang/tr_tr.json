@@ -13,5 +13,8 @@
   "message.unusualcatgirlmod.bad_color": "Bu bir renk değil :( Şöyle bir şey dene: #ff88cc",
   "message.unusualcatgirlmod.no_server": "Bu sunucuda mod yok, burada ısırmak yok :(",
   "death.attack.unusualcatgirlmod.bite": "%1$s, %2$s tarafından ısırıldı :3",
-  "death.attack.unusualcatgirlmod.bite.item": "%1$s, elinde %3$s tutan %2$s tarafından ısırıldı :3"
+  "death.attack.unusualcatgirlmod.bite.item": "%1$s, elinde %3$s tutan %2$s tarafından ısırıldı :3",
+  "subtitles.unusualcatgirlmod.meow": "Kedi kız miyavlar",
+  "subtitles.unusualcatgirlmod.bite": "Kedi kız ısırır",
+  "subtitles.unusualcatgirlmod.happy": "Mutlu kedi kız"
 }

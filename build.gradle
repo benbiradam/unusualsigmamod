@@ -1,67 +1,110 @@
 plugins {
     id 'fabric-loom' version "${loom_version}" apply false
+    id 'net.neoforged.moddev' version "${moddev_version}" apply false
+    id 'net.neoforged.moddev.legacyforge' version "${moddev_version}" apply false
+    id 'net.minecraftforge.gradle' version "${forgegradle_version}" apply false
 }
 
 subprojects {
     if (!project.file('gradle.properties').exists()) return // the empty ":versions" parent
 
-    apply plugin: 'fabric-loom'
+    def loader = project.property('loader')
+    def oldForge = loader == 'forge' && minecraft_version == '1.20.1'
 
-    version = "${mod_version}+${minecraft_version}"
+    apply plugin: 'java'
+    if (loader == 'fabric') apply plugin: 'fabric-loom'
+    else if (loader == 'neoforge') apply plugin: 'net.neoforged.moddev'
+    else if (oldForge) apply plugin: 'net.neoforged.moddev.legacyforge'
+    else apply plugin: 'net.minecraftforge.gradle'
+
     group = 'dev.unusualcatgirl'
+    version = "${mod_version}+${minecraft_version}"
     base { archivesName = 'unusualcatgirlmod' }
-    // unusualcatgirlmod-<version>-mc<minecraft version>.jar
-    tasks.withType(AbstractArchiveTask).configureEach { archiveVersion = "${mod_version}-mc${minecraft_version}" }
+    // unusualcatgirlmod-<version>-<loader>-<minecraft version>.jar
+    tasks.withType(AbstractArchiveTask).configureEach { archiveVersion = "${mod_version}-${loader}-${minecraft_version}" }
 
-    // Code shared by all versions, then code shared by only some of them (see each gradle.properties),
-    // most general first. A class exists in exactly one of the folders that a version uses.
-    def layers = (['all'] + project.property('layers').split(',').toList()).collect { rootProject.file("shared/$it") }
-
-    loom {
-        splitEnvironmentSourceSets()
-        mods {
-            unusualcatgirlmod {
-                sourceSet sourceSets.main
-                sourceSet sourceSets.client
-            }
-        }
-    }
-
-    sourceSets {
-        ['main', 'client'].each { set ->
-            named(set) {
-                layers.each {
-                    java.srcDir "$it/$set/java"
-                    resources.srcDir "$it/$set/resources"
+    if (loader == 'fabric') {
+        loom {
+            splitEnvironmentSourceSets()
+            mods {
+                unusualcatgirlmod {
+                    sourceSet sourceSets.main
+                    sourceSet sourceSets.client
                 }
             }
         }
+        dependencies {
+            minecraft "com.mojang:minecraft:${minecraft_version}"
+            mappings loom.officialMojangMappings()
+            modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+            modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+            testImplementation sourceSets.client.output
+        }
+    } else if (loader == 'neoforge') {
+        neoForge {
+            version = build_against
+            mods { unusualcatgirlmod { sourceSet sourceSets.main } }
+            runs { client { client() }; server { server() } }
+        }
+    } else if (oldForge) {
+        legacyForge {
+            version = "${minecraft_version}-${build_against}"
+            mods { unusualcatgirlmod { sourceSet sourceSets.main } }
+            runs { client { client() }; server { server() } }
+        }
+    } else {
+        minecraft {
+            mappings channel: 'official', version: minecraft_version
+            reobf = false // Forge itself uses the official names since 1.20.6
+            runs {
+                configureEach { mods { unusualcatgirlmod { source sourceSets.main } } }
+                client {}
+                server {}
+            }
+        }
+        dependencies { minecraft "net.minecraftforge:forge:${minecraft_version}-${build_against}" }
     }
 
-    sourceSets.test.java.srcDir rootProject.file('shared/all/test/java')
+    // Code for everything, then code for some versions or loaders only (see each gradle.properties).
+    // A class exists in exactly one of the folders that a version uses.
+    def layers = (['all'] + project.property('layers').split(',').toList()).collect { rootProject.file("shared/$it") }
+    sourceSets {
+        main {
+            layers.each {
+                java.srcDir "$it/main/java"
+                resources.srcDir "$it/main/resources"
+                if (loader != 'fabric') java.srcDir "$it/client/java"
+            }
+        }
+        if (loader == 'fabric') {
+            client { layers.each { java.srcDir "$it/client/java" } }
+        }
+        test { java.srcDir rootProject.file('shared/all/test/java') }
+    }
 
+    repositories {
+        mavenCentral { content { excludeGroupByRegex 'net\\.(minecraftforge|neoforged|minecraft).*' } }
+    }
     dependencies {
-        minecraft "com.mojang:minecraft:${minecraft_version}"
-        mappings loom.officialMojangMappings()
-        modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
-
-        testImplementation sourceSets.client.output
         testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
-
-    test { useJUnitPlatform() }
+    // The tests only cover code without Minecraft in it, so running them once per Fabric version is enough.
+    test {
+        useJUnitPlatform()
+        enabled = loader == 'fabric'
+    }
 
     processResources {
         def props = [
             version          : project.version,
-            minecraft_range  : minecraft_range,
+            minecraft_version: minecraft_version,
             java_version     : java_version,
-            loader_version   : loader_version
+            loader_version   : project.property('loader_version'),
+            pack_format      : project.findProperty('pack_format') ?: ''
         ]
         inputs.properties props
-        filesMatching(['fabric.mod.json', '*.mixins.json']) { expand props }
+        filesMatching(['fabric.mod.json', '*.mixins.json', 'META-INF/*.toml', 'pack.mcmeta']) { expand props }
     }
 
     tasks.withType(JavaCompile).configureEach {
@@ -69,9 +112,8 @@ subprojects {
         options.encoding = 'UTF-8'
     }
 
-    java { withSourcesJar() }
-
     jar {
-        from(rootProject.file('LICENSE')) { rename { "LICENSE_unusualcatgirlmod" } }
+        from(rootProject.file('LICENSE')) { rename { 'LICENSE_unusualcatgirlmod' } }
+        from(rootProject.file('CREDITS.md')) { rename { 'CREDITS_unusualcatgirlmod.md' } }
     }
 }

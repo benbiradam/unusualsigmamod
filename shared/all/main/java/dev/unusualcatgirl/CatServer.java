@@ -1,17 +1,13 @@
 package dev.unusualcatgirl;
 
-import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -19,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,6 +24,12 @@ import java.util.UUID;
 /** The abilities. The server decides everything here, so clients cannot cheat with it. */
 public final class CatServer {
     public static final TagKey<Item> RAW_FOOD = TagKey.create(Registries.ITEM, Platform.id("raw_food"));
+
+    // Recordings of real cats, see CREDITS.md. The game sends the name of a sound along when it is not in the
+    // registry, so nothing has to be registered.
+    private static final SoundEvent MEOW_SOUND = SoundEvent.createVariableRangeEvent(Platform.id("meow"));
+    private static final SoundEvent BITE_SOUND = SoundEvent.createVariableRangeEvent(Platform.id("bite"));
+    private static final SoundEvent HAPPY_SOUND = SoundEvent.createVariableRangeEvent(Platform.id("happy"));
 
     public static final byte BITE = 0;
     public static final byte MEOW = 1;
@@ -136,7 +139,7 @@ public final class CatServer {
         int now = player.server.getTickCount();
         if (action == MEOW && now >= cat.nextMeow) {
             cat.nextMeow = now + MEOW_COOLDOWN_TICKS;
-            play(player, SoundEvents.CAT_AMBIENT, 1.0F, 1.2F);
+            play(player, MEOW_SOUND, 1.0F, 0.95F + player.getRandom().nextFloat() * 0.15F);
         } else if (action == BITE && now >= cat.nextBite) {
             Entity target = player.serverLevel().getEntity(targetId);
             if (target instanceof LivingEntity living && bite(player, living)) {
@@ -153,16 +156,13 @@ public final class CatServer {
         if (!player.hasLineOfSight(target)) return false;
         if (target instanceof Player other && !player.canHarmPlayer(other)) return false;
 
-        // Ask the other mods first, so land claims and protected areas also stop bites.
-        ServerLevel level = player.serverLevel();
-        InteractionResult answer = AttackEntityCallback.EVENT.invoker()
-                .interact(player, level, InteractionHand.MAIN_HAND, target, null);
-        if (answer != InteractionResult.PASS) return false;
+        if (!Loader.mayAttack(player, target)) return false;
 
         CatConfig config = CatConfig.get();
+        ServerLevel level = player.serverLevel();
         if (!BiteDamage.hurt(level, player, target, config.biteDamage)) return false;
 
-        play(player, SoundEvents.FOX_BITE, 1.0F, 1.1F + player.getRandom().nextFloat() * 0.2F);
+        play(player, BITE_SOUND, 1.0F, 0.95F + player.getRandom().nextFloat() * 0.15F);
         level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY(0.7), target.getZ(),
                 3, 0.15, 0.1, 0.15, 0.1);
         if (config.biteHungerRestored > 0) player.getFoodData().eat(config.biteHungerRestored, 0.1F);
@@ -176,12 +176,23 @@ public final class CatServer {
 
     // --- raw food -----------------------------------------------------------------------------
 
-    /** Called after a catgirl ate something in the raw_food tag. */
-    public static void ateRawFood(ServerPlayer player, boolean wasHungerSick, boolean wasPoisoned) {
+    /** What the player was suffering from right before the meal. Players are only ever fed on the server thread. */
+    private static boolean eatingRaw, wasHungerSick, wasPoisoned;
+
+    public static void beforeMeal(LivingEntity eater, ItemStack food) {
+        eatingRaw = eater instanceof ServerPlayer player && food.is(RAW_FOOD) && isCatgirl(player);
+        if (!eatingRaw) return;
+        wasHungerSick = eater.hasEffect(MobEffects.HUNGER);
+        wasPoisoned = eater.hasEffect(MobEffects.POISON);
+    }
+
+    public static void afterMeal(LivingEntity eater) {
+        if (!eatingRaw || !(eater instanceof ServerPlayer player)) return;
+        eatingRaw = false;
         player.getFoodData().eat(CatConfig.get().rawFoodBonusHunger, 0.6F);
         // Cats do not get sick from raw meat. Effects from before the meal stay.
         if (!wasHungerSick) player.removeEffect(MobEffects.HUNGER);
         if (!wasPoisoned) player.removeEffect(MobEffects.POISON);
-        play(player, SoundEvents.CAT_PURREOW, 0.6F, 1.2F);
+        play(player, HAPPY_SOUND, 0.8F, 1.0F);
     }
 }

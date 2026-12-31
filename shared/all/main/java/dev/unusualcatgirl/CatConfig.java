@@ -3,7 +3,6 @@ package dev.unusualcatgirl;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -12,7 +11,7 @@ import java.nio.file.Path;
 /** Saved as {@code config/unusualcatgirlmod.json}. */
 public final class CatConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve(UnusualCatgirlMod.ID + ".json");
+    private static final Path FILE = Loader.configDir().resolve(UnusualCatgirlMod.ID + ".json");
 
     private static CatConfig instance = new CatConfig();
 

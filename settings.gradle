@@ -1,12 +1,26 @@
 pluginManagement {
     repositories {
-        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
-        mavenCentral()
+        // Each repository is only asked for the things that it really has.
+        def only = { name, url, group -> exclusiveContent {
+            forRepository { maven { it.name = name; it.url = url } }
+            filter { includeGroupByRegex group }
+        } }
+        only 'Fabric', 'https://maven.fabricmc.net/', '(net\\.fabricmc|fabric-loom).*'
+        only 'NeoForge', 'https://maven.neoforged.net/releases', 'net\\.neoforged.*'
+        only 'Forge', 'https://maven.minecraftforge.net/', 'net\\.minecraftforge.*'
         gradlePluginPortal()
+        mavenCentral()
     }
+}
+
+plugins {
+    // Downloads the right Java version when it is not installed. Forge 1.20.1 needs Java 17.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 rootProject.name = 'unusualcatgirlmod'
 
-// One small folder per Minecraft version. Everything they have in common lives in shared/.
-['1.20.1', '1.21.1', '1.21.2'].each { include ":versions:${it}" }
+// One small folder per mod loader and Minecraft version. The code lives in shared/.
+// Forge never released a version for Minecraft 1.21.2. NeoForge for 1.20.1 loads the Forge file.
+['fabric-1.20.1', 'fabric-1.21.1', 'fabric-1.21.2', 'forge-1.20.1', 'forge-1.21.1', 'neoforge-1.21.1', 'neoforge-1.21.2']
+        .each { include ":versions:${it}" }

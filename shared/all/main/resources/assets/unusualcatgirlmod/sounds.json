@@ -1,0 +1,27 @@
+{
+  "meow": {
+    "subtitle": "subtitles.unusualcatgirlmod.meow",
+    "sounds": [
+      "unusualcatgirlmod:meow1",
+      "unusualcatgirlmod:meow2",
+      "unusualcatgirlmod:meow3",
+      "unusualcatgirlmod:meow4",
+      "unusualcatgirlmod:meow5"
+    ]
+  },
+  "bite": {
+    "subtitle": "subtitles.unusualcatgirlmod.bite",
+    "sounds": [
+      "unusualcatgirlmod:bite1",
+      "unusualcatgirlmod:bite2",
+      "unusualcatgirlmod:bite3"
+    ]
+  },
+  "happy": {
+    "subtitle": "subtitles.unusualcatgirlmod.happy",
+    "sounds": [
+      "unusualcatgirlmod:happy1",
+      "unusualcatgirlmod:happy2"
+    ]
+  }
+}
