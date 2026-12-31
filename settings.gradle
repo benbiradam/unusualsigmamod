@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'unusualsigmamod'
+
+// One small folder per Minecraft version. Everything they have in common lives in shared/.
+['1.20.1', '1.21.1', '1.21.2'].each { include ":versions:${it}" }

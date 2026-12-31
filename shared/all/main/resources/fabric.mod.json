@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "unusualsigmamod",
+  "version": "${version}",
+  "name": "Unusual Sigma Mod",
+  "description": "You are the catgirl now :3 Bouncy ears and tail in your own hair colour, night vision, biting and raw food.",
+  "authors": ["benbiradam"],
+  "contact": {
+    "homepage": "https://github.com/benbiradam/unusualsigmamod",
+    "sources": "https://github.com/benbiradam/unusualsigmamod",
+    "issues": "https://github.com/benbiradam/unusualsigmamod/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/unusualsigmamod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.unusualsigma.UnusualSigmaMod"],
+    "client": ["dev.unusualsigma.client.UnusualSigmaModClient"]
+  },
+  "mixins": ["unusualsigmamod.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_range}",
+    "java": ">=${java_version}"
+  }
+}

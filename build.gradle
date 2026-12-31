@@ -1,0 +1,75 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}" apply false
+}
+
+subprojects {
+    if (!project.file('gradle.properties').exists()) return // the empty ":versions" parent
+
+    apply plugin: 'fabric-loom'
+
+    version = "${mod_version}+${minecraft_version}"
+    group = 'dev.unusualsigma'
+    base { archivesName = 'unusualsigmamod' }
+
+    // Code shared by all versions, then code shared by only some of them (see each gradle.properties),
+    // most general first. A class exists in exactly one of the folders that a version uses.
+    def layers = (['all'] + project.property('layers').split(',').toList()).collect { rootProject.file("shared/$it") }
+
+    loom {
+        splitEnvironmentSourceSets()
+        mods {
+            unusualsigmamod {
+                sourceSet sourceSets.main
+                sourceSet sourceSets.client
+            }
+        }
+    }
+
+    sourceSets {
+        ['main', 'client'].each { set ->
+            named(set) {
+                layers.each {
+                    java.srcDir "$it/$set/java"
+                    resources.srcDir "$it/$set/resources"
+                }
+            }
+        }
+    }
+
+    sourceSets.test.java.srcDir rootProject.file('shared/all/test/java')
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${minecraft_version}"
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+        testImplementation sourceSets.client.output
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    test { useJUnitPlatform() }
+
+    processResources {
+        def props = [
+            version          : project.version,
+            minecraft_range  : minecraft_range,
+            java_version     : java_version,
+            loader_version   : loader_version
+        ]
+        inputs.properties props
+        filesMatching(['fabric.mod.json', '*.mixins.json']) { expand props }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.release = java_version as int
+        options.encoding = 'UTF-8'
+    }
+
+    java { withSourcesJar() }
+
+    jar {
+        from(rootProject.file('LICENSE')) { rename { "LICENSE_unusualsigmamod" } }
+    }
+}

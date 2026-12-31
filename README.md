@@ -1,1 +1,87 @@
-# unusualsigmamod
+# Unusual Sigma Mod :3
+
+**You are the catgirl now.** A small, fast and open source Minecraft mod for Fabric that gives you cat ears, a tail,
+whiskers and the instincts that come with them.
+
+![Five players with cat ears, whiskers and tails in their own hair colours, under cherry trees](docs/catgirls.png)
+
+## What you get
+
+- **Ears and a tail with jiggle physics.** They lag, bounce and swing when you run, jump, turn and land.
+- **They act like a real cat's.** Ears flick, and flatten when you are hurt. The tail sways, streams behind you when you
+  sprint, goes low when you sneak and puffs up when something scares you.
+- **Your own hair colour.** The fur copies the hair on your skin, whatever skin you use. HD skins work too.
+- **Flat little whiskers** that pick a colour you can see on your face.
+- **Cat eyes.** Night vision that you can switch on and off.
+- **Biting.** Nom players, villagers and mobs, including mobs from other mods. There is a death message for it.
+- **Raw food.** Raw meat and fish fill you up much more, and raw chicken never makes you sick.
+- **Meowing.** Obviously.
+
+![The ears and tails bouncing while the players hop and turn](docs/jiggle.gif)
+
+## Install
+
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) and the matching file from
+   [Releases](https://github.com/benbiradam/unusualsigmamod/releases).
+3. Put both in your `mods` folder.
+
+| Minecraft | File |
+|---|---|
+| 1.20.1 | `unusualsigmamod-…+1.20.1.jar` |
+| 1.21.1 | `unusualsigmamod-…+1.21.1.jar` |
+| 1.21.2 | `unusualsigmamod-…+1.21.2.jar` |
+
+**Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
+tail, but biting, meowing, night vision and the raw food bonus are off.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `G` | Bite whoever you are looking at |
+| `Y` | Cat eyes on or off |
+| `H` | Meow |
+
+You can change the keys in Options → Controls.
+
+| Command | What it does |
+|---|---|
+| `/catgirl` | Turn into a catgirl, or back |
+| `/catgirl eyes` | Night vision on or off |
+| `/catgirl color #ff88cc` | Pick a fur colour |
+| `/catgirl color auto` | Match your hair again |
+
+`config/unusualsigmamod.json` also has the bounciness (`jiggle`), and for servers the bite damage, bite cooldown and food
+bonus.
+
+## For modders and modpacks
+
+- **Works with modded mobs.** Anything that is a living entity can be bitten.
+- **Works with protection mods.** Every bite goes through Fabric's `AttackEntityCallback` first, and PvP and team rules
+  apply.
+- **Works with modded food.** Add items to the `unusualsigmamod:raw_food` item tag. The common raw meat and fish tags are
+  already included.
+- **One mixin**, and it wraps the original method instead of replacing it.
+- **Light.** The physics uses fixed arrays and creates no garbage. A skin is read twice in total, never per frame.
+  Players more than 64 blocks away cost nothing.
+
+## Build it yourself
+
+You need Java 21.
+
+```
+./gradlew build
+```
+
+The files are in `versions/<minecraft version>/build/libs/`. Most of the code is in `shared/all`. The other folders in
+`shared` hold the few classes that differ between Minecraft versions.
+
+Bug reports and pull requests are welcome :3
+
+## License
+
+[MIT](LICENSE). Use it, change it and share it, just keep the copyright notice.
+
+This project was made with the help of Claude. It is not an official Minecraft product and is not approved by or
+associated with Mojang or Microsoft.

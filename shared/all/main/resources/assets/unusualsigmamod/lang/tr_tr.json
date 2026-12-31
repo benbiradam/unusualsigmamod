@@ -1,0 +1,16 @@
+{
+  "key.categories.unusualsigmamod": "Unusual Sigma Mod :3",
+  "key.unusualsigmamod.bite": "Isır",
+  "key.unusualsigmamod.night_vision": "Kedi gözleri (gece görüşü)",
+  "key.unusualsigmamod.meow": "Miyavla",
+  "message.unusualsigmamod.catgirl.on": "Artık kedi kız sensin :3",
+  "message.unusualsigmamod.catgirl.off": "Yine sıkıcı bir insansın :(",
+  "message.unusualsigmamod.night_vision.on": "Kedi gözleri açıldı :3",
+  "message.unusualsigmamod.night_vision.off": "Kedi gözleri kapandı -w-",
+  "message.unusualsigmamod.color.auto": "Tüylerin yine saçınla aynı renk :3",
+  "message.unusualsigmamod.color.set": "Tüylerin artık %s :3",
+  "message.unusualsigmamod.bad_color": "Bu bir renk değil :( Şöyle bir şey dene: #ff88cc",
+  "message.unusualsigmamod.no_server": "Bu sunucuda mod yok, burada ısırmak yok :(",
+  "death.attack.unusualsigmamod.bite": "%1$s, %2$s tarafından ısırıldı :3",
+  "death.attack.unusualsigmamod.bite.item": "%1$s, elinde %3$s tutan %2$s tarafından ısırıldı :3"
+}

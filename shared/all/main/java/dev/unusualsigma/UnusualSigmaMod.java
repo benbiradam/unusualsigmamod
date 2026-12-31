@@ -1,0 +1,23 @@
+package dev.unusualsigma;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public final class UnusualSigmaMod implements ModInitializer {
+    public static final String ID = "unusualsigmamod";
+    public static final Logger LOGGER = LoggerFactory.getLogger(ID);
+
+    @Override
+    public void onInitialize() {
+        SigmaConfig.load();
+        Net.init();
+        ServerTickEvents.END_SERVER_TICK.register(CatServer::tick);
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> CatServer.forget(handler.player));
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> CatServer.clear());
+        LOGGER.info("nya~ :3");
+    }
+}
