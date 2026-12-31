@@ -32,9 +32,9 @@ whiskers and the instincts that come with them.
 
 | Minecraft | File |
 |---|---|
-| 1.20.1 | `unusualsigmamod-…+1.20.1.jar` |
-| 1.21.1 | `unusualsigmamod-…+1.21.1.jar` |
-| 1.21.2 | `unusualsigmamod-…+1.21.2.jar` |
+| 1.20.1 | `unusualsigmamod-1.0.0-mc1.20.1.jar` |
+| 1.21.1 | `unusualsigmamod-1.0.0-mc1.21.1.jar` |
+| 1.21.2 | `unusualsigmamod-1.0.0-mc1.21.2.jar` |
 
 **Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
 tail, but the abilities are off.

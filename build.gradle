@@ -10,6 +10,8 @@ subprojects {
     version = "${mod_version}+${minecraft_version}"
     group = 'dev.unusualsigma'
     base { archivesName = 'unusualsigmamod' }
+    // unusualsigmamod-1.0.0-mc1.21.1.jar
+    tasks.withType(AbstractArchiveTask).configureEach { archiveVersion = "${mod_version}-mc${minecraft_version}" }
 
     // Code shared by all versions, then code shared by only some of them (see each gradle.properties),
     // most general first. A class exists in exactly one of the folders that a version uses.
