@@ -8,7 +8,8 @@
   "contact": {
     "homepage": "https://github.com/benbiradam/unusualsigmamod",
     "sources": "https://github.com/benbiradam/unusualsigmamod",
-    "issues": "https://github.com/benbiradam/unusualsigmamod/issues"
+    "issues": "https://github.com/benbiradam/unusualsigmamod/issues",
+    "discord": "https://discord.gg/43WDT2afFk"
   },
   "license": "MIT",
   "icon": "assets/unusualcatgirlmod/icon.png",
@@ -23,5 +24,10 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_range}",
     "java": ">=${java_version}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": { "modmenu.discord": "https://discord.gg/43WDT2afFk" }
+    }
   }
 }

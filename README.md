@@ -1,4 +1,10 @@
-# Unusual Catgirl Mod
+<h1 align="center"><img src="docs/logo-wide.png" width="560" alt="Unusual Catgirl Mod"></h1>
+
+<p align="center">
+  <a href="https://discord.gg/43WDT2afFk"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Join the Discord"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%201.21.2-F58AC0" alt="Minecraft 1.20.1, 1.21.1 and 1.21.2"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-74409C" alt="MIT license"></a>
+</p>
 
 **You are the catgirl now.** A small, fast and open source Minecraft mod for Fabric that gives you cat ears, a tail,
 whiskers and the instincts that come with them.
@@ -33,9 +39,9 @@ whiskers and the instincts that come with them.
 
    | Minecraft | Download |
    |---|---|
-   | 1.20.1 | [unusualcatgirlmod-1.1.0-mc1.20.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.0-mc1.20.1.jar) |
-   | 1.21.1 | [unusualcatgirlmod-1.1.0-mc1.21.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.0-mc1.21.1.jar) |
-   | 1.21.2 | [unusualcatgirlmod-1.1.0-mc1.21.2.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.0-mc1.21.2.jar) |
+   | 1.20.1 | [unusualcatgirlmod-1.1.1-mc1.20.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.1-mc1.20.1.jar) |
+   | 1.21.1 | [unusualcatgirlmod-1.1.1-mc1.21.1.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.1-mc1.21.1.jar) |
+   | 1.21.2 | [unusualcatgirlmod-1.1.1-mc1.21.2.jar](../../raw/main/downloads/unusualcatgirlmod-1.1.1-mc1.21.2.jar) |
 
 4. Put both files in your `mods` folder.
 
@@ -85,7 +91,7 @@ You need Java 21.
 The files are in `versions/<minecraft version>/build/libs/`. Most of the code is in `shared/all`. The other folders in
 `shared` hold the few classes that differ between Minecraft versions.
 
-Bug reports and pull requests are welcome :3
+Bug reports and pull requests are welcome :3 You can also find us on [Discord](https://discord.gg/43WDT2afFk).
 
 ## License
 
