@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "unusualcatboymod",
+  "id": "unusualcatgirlmod",
   "version": "${version}",
-  "name": "Unusual Catboy Mod",
-  "description": "You are the catboy now :3 Bouncy ears and tail in your own hair colour, night vision, biting and raw food.",
+  "name": "Unusual Catgirl Mod",
+  "description": "You are the catgirl now :3 Bouncy ears and tail in your own hair colour, night vision, biting and raw food.",
   "authors": ["benbiradam"],
   "contact": {
     "homepage": "https://github.com/benbiradam/unusualsigmamod",
@@ -11,13 +11,13 @@
     "issues": "https://github.com/benbiradam/unusualsigmamod/issues"
   },
   "license": "MIT",
-  "icon": "assets/unusualcatboymod/icon.png",
+  "icon": "assets/unusualcatgirlmod/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.unusualcatboy.UnusualCatboyMod"],
-    "client": ["dev.unusualcatboy.client.UnusualCatboyModClient"]
+    "main": ["dev.unusualcatgirl.UnusualCatgirlMod"],
+    "client": ["dev.unusualcatgirl.client.UnusualCatgirlModClient"]
   },
-  "mixins": ["unusualcatboymod.mixins.json"],
+  "mixins": ["unusualcatgirlmod.mixins.json"],
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",

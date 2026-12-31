@@ -8,9 +8,9 @@ subprojects {
     apply plugin: 'fabric-loom'
 
     version = "${mod_version}+${minecraft_version}"
-    group = 'dev.unusualcatboy'
-    base { archivesName = 'unusualcatboymod' }
-    // unusualcatboymod-<version>-mc<minecraft version>.jar
+    group = 'dev.unusualcatgirl'
+    base { archivesName = 'unusualcatgirlmod' }
+    // unusualcatgirlmod-<version>-mc<minecraft version>.jar
     tasks.withType(AbstractArchiveTask).configureEach { archiveVersion = "${mod_version}-mc${minecraft_version}" }
 
     // Code shared by all versions, then code shared by only some of them (see each gradle.properties),
@@ -20,7 +20,7 @@ subprojects {
     loom {
         splitEnvironmentSourceSets()
         mods {
-            unusualcatboymod {
+            unusualcatgirlmod {
                 sourceSet sourceSets.main
                 sourceSet sourceSets.client
             }
@@ -72,6 +72,6 @@ subprojects {
     java { withSourcesJar() }
 
     jar {
-        from(rootProject.file('LICENSE')) { rename { "LICENSE_unusualcatboymod" } }
+        from(rootProject.file('LICENSE')) { rename { "LICENSE_unusualcatgirlmod" } }
     }
 }

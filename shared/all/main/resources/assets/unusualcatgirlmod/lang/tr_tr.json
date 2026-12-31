@@ -1,0 +1,17 @@
+{
+  "key.categories.unusualcatgirlmod": "Unusual Catgirl Mod",
+  "key.unusualcatgirlmod.bite": "Isır",
+  "key.unusualcatgirlmod.night_vision": "Kedi gözleri (gece görüşü)",
+  "key.unusualcatgirlmod.meow": "Miyavla",
+  "message.unusualcatgirlmod.catgirl.on": "Artık kedi kız sensin :3",
+  "message.unusualcatgirlmod.catgirl.off": "Yine sıkıcı bir insansın :(",
+  "message.unusualcatgirlmod.night_vision.on": "Kedi gözleri açıldı :3",
+  "message.unusualcatgirlmod.night_vision.off": "Kedi gözleri kapandı -w-",
+  "message.unusualcatgirlmod.color.auto": "Tüylerin yine saçınla aynı renk :3",
+  "message.unusualcatgirlmod.color.set": "Tüylerin artık %s :3",
+  "message.unusualcatgirlmod.jiggle": "Zıplama gücü artık %s. Boing :3",
+  "message.unusualcatgirlmod.bad_color": "Bu bir renk değil :( Şöyle bir şey dene: #ff88cc",
+  "message.unusualcatgirlmod.no_server": "Bu sunucuda mod yok, burada ısırmak yok :(",
+  "death.attack.unusualcatgirlmod.bite": "%1$s, %2$s tarafından ısırıldı :3",
+  "death.attack.unusualcatgirlmod.bite.item": "%1$s, elinde %3$s tutan %2$s tarafından ısırıldı :3"
+}

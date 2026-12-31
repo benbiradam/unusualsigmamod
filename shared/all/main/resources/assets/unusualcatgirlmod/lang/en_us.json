@@ -1,0 +1,17 @@
+{
+  "key.categories.unusualcatgirlmod": "Unusual Catgirl Mod",
+  "key.unusualcatgirlmod.bite": "Bite",
+  "key.unusualcatgirlmod.night_vision": "Cat eyes (night vision)",
+  "key.unusualcatgirlmod.meow": "Meow",
+  "message.unusualcatgirlmod.catgirl.on": "You are the catgirl now :3",
+  "message.unusualcatgirlmod.catgirl.off": "Back to being a boring human :(",
+  "message.unusualcatgirlmod.night_vision.on": "Cat eyes open :3",
+  "message.unusualcatgirlmod.night_vision.off": "Cat eyes closed -w-",
+  "message.unusualcatgirlmod.color.auto": "Your fur matches your hair again :3",
+  "message.unusualcatgirlmod.color.set": "Your fur is now %s :3",
+  "message.unusualcatgirlmod.jiggle": "Jiggle set to %s. Boing :3",
+  "message.unusualcatgirlmod.bad_color": "That is not a colour :( Try something like #ff88cc",
+  "message.unusualcatgirlmod.no_server": "This server doesn't have the mod, so no nibbling here :(",
+  "death.attack.unusualcatgirlmod.bite": "%1$s got nommed by %2$s :3",
+  "death.attack.unusualcatgirlmod.bite.item": "%1$s got nommed by %2$s, who was also holding %3$s :3"
+}
