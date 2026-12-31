@@ -1,8 +1,0 @@
-{
-  "required": true,
-  "package": "dev.unusualsigma.mixin",
-  "compatibilityLevel": "JAVA_${java_version}",
-  "mixins": ["ItemStackMixin"],
-  "injectors": { "defaultRequire": 1 },
-  "mixinextras": { "minVersion": "0.4.0" }
-}

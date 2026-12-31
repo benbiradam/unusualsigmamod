@@ -1,16 +1,16 @@
-# Unusual Sigma Mod :3
+# Unusual Catboy Mod
 
-**You are the catgirl now.** A small, fast and open source Minecraft mod for Fabric that gives you cat ears, a tail,
+**You are the catboy now.** A small, fast and open source Minecraft mod for Fabric that gives you cat ears, a tail,
 whiskers and the instincts that come with them.
 
-![Three catgirls under cherry trees, half in daylight and half at night with glowing eyes](docs/thumbnail.png)
+![Three catboys under cherry trees, half in daylight and half at night with glowing eyes](docs/thumbnail.png)
 
 ## What you get
 
 - **Ears and a tail with jiggle physics.** They lag, bounce and swing when you run, jump, turn and land.
 - **They act like a real cat's.** Ears flick, and flatten when you are hurt. The tail sways, streams behind you when you
   sprint, goes low when you sneak and puffs up when something scares you.
-- **Fast but fragile.** Catgirls are 20% faster and have 8 hearts instead of 10.
+- **Fast but fragile.** Catboys are 20% faster and have 8 hearts instead of 10.
 - **Your own hair colour.** The fur copies the hair on your skin, whatever skin you use. HD skins work too.
 - **Glowing eyes.** The darker it gets, the more your eyes shine, in your own eye colour.
 - **Flat little whiskers** that pick a colour you can see on your face.
@@ -19,7 +19,7 @@ whiskers and the instincts that come with them.
 - **Raw food.** Raw meat and fish fill you up much more, and raw chicken never makes you sick.
 - **Meowing.** Obviously.
 
-![Five players with ears, whiskers and tails in the hair colours of their skins](docs/catgirls.png)
+![Five players with ears, whiskers and tails in the hair colours of their skins](docs/catboys.png)
 
 ![The same players at night, with glowing eyes](docs/night.png)
 
@@ -28,15 +28,16 @@ whiskers and the instincts that come with them.
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version.
-2. Download [Fabric API](https://modrinth.com/mod/fabric-api) and the matching file from
-   [Releases](https://github.com/benbiradam/unusualsigmamod/releases).
-3. Put both in your `mods` folder.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for your version.
+3. Download the mod:
 
-| Minecraft | File |
-|---|---|
-| 1.20.1 | `unusualsigmamod-…-mc1.20.1.jar` |
-| 1.21.1 | `unusualsigmamod-…-mc1.21.1.jar` |
-| 1.21.2 | `unusualsigmamod-…-mc1.21.2.jar` |
+   | Minecraft | Download |
+   |---|---|
+   | 1.20.1 | [unusualcatboymod-1.1.0-mc1.20.1.jar](../../raw/main/downloads/unusualcatboymod-1.1.0-mc1.20.1.jar) |
+   | 1.21.1 | [unusualcatboymod-1.1.0-mc1.21.1.jar](../../raw/main/downloads/unusualcatboymod-1.1.0-mc1.21.1.jar) |
+   | 1.21.2 | [unusualcatboymod-1.1.0-mc1.21.2.jar](../../raw/main/downloads/unusualcatboymod-1.1.0-mc1.21.2.jar) |
+
+4. Put both files in your `mods` folder.
 
 **Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
 tail, but the abilities are off.
@@ -53,21 +54,21 @@ You can change the keys in Options → Controls.
 
 | Command | What it does |
 |---|---|
-| `/catgirl` | Turn into a catgirl, or back |
-| `/catgirl eyes` | Night vision on or off |
-| `/catgirl color #ff88cc` | Pick a fur colour |
-| `/catgirl color auto` | Match your hair again |
-| `/catgirl jiggle 2` | How bouncy you are, from 0 to 3. Other players see it too |
+| `/catboy` | Turn into a catboy, or back |
+| `/catboy eyes` | Night vision on or off |
+| `/catboy color #ff88cc` | Pick a fur colour |
+| `/catboy color auto` | Match your hair again |
+| `/catboy jiggle 2` | How bouncy you are, from 0 to 3. Other players see it too |
 
 Servers can change the speed bonus, the lost hearts, the bite damage and cooldown and the food bonus in
-`config/unusualsigmamod.json`.
+`config/unusualcatboymod.json`.
 
 ## For modders and modpacks
 
 - **Works with modded mobs.** Anything that is a living entity can be bitten.
 - **Works with protection mods.** Every bite goes through Fabric's `AttackEntityCallback` first, and PvP and team rules
   apply.
-- **Works with modded food.** Add items to the `unusualsigmamod:raw_food` item tag. The common raw meat and fish tags are
+- **Works with modded food.** Add items to the `unusualcatboymod:raw_food` item tag. The common raw meat and fish tags are
   already included.
 - **One mixin**, and it wraps the original method instead of replacing it.
 - **Light.** The physics uses fixed arrays and creates no garbage. A skin is read twice in total, never per frame.
