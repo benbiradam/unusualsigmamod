@@ -6,7 +6,7 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Smooth shapes that Minecraft's boxes cannot do: the curved ears and the flat whiskers. A mesh is computed once
+ * Blocky shapes with a curve, which Minecraft's boxes cannot do: the ears and the whiskers. A mesh is computed once
  * when the game starts and is only copied to the screen afterwards. Units are skin pixels, y points down.
  */
 final class CatMesh {
@@ -14,11 +14,6 @@ final class CatMesh {
     static final int FUR = 0, PINK = 1, WHISKER = 2;
 
     private static final int STRIDE = 8; // x y z, normal x y z, u v
-
-    // Rows are closer together near the tip, where the outline bends the most.
-    private static final float[] EAR_ROWS = {0.0F, 0.22F, 0.43F, 0.62F, 0.78F, 0.90F, 0.97F, 1.0F};
-    private static final float[] EAR_COLUMNS = {-1.0F, -0.68F, 0.0F, 0.68F, 1.0F};
-    private static final float EAR_HALF_WIDTH = 2.3F, EAR_HEIGHT = 4.1F;
 
     private final float[] vertices;
     private final byte[] faceColors;
@@ -50,86 +45,70 @@ final class CatMesh {
         }
     }
 
-    // --- ear ----------------------------------------------------------------------------------
-
-    /** A cupped ear: hollow and pink in front, round and furry behind, with curved sides and a soft tip. */
+    /**
+     * A chunky slab with flat faces. The sides go up in three straight pieces that lean in more and more,
+     * so the outline is curved without looking round.
+     */
     static CatMesh ear() {
-        int rows = EAR_ROWS.length - 1, columns = EAR_COLUMNS.length - 1;
-        CatMesh mesh = new CatMesh(rows * columns * 2);
-        for (int side = 0; side < 2; side++) {
-            boolean back = side == 1;
-            for (int r = 0; r < rows; r++) {
-                for (int c = 0; c < columns; c++) {
-                    float h0 = EAR_ROWS[r], h1 = EAR_ROWS[r + 1], c0 = EAR_COLUMNS[c], c1 = EAR_COLUMNS[c + 1];
-                    boolean inside = !back && c > 0 && c < columns - 1 && r < rows - 2;
-                    mesh.faceColors[mesh.faces++] = (byte) (inside ? PINK : FUR);
-                    mesh.earVertex(c0, h0, back);
-                    mesh.earVertex(c1, h0, back);
-                    mesh.earVertex(c1, h1, back);
-                    mesh.earVertex(c0, h1, back);
-                }
+        float[] height = {0.0F, 1.3F, 2.9F, 4.2F};
+        float[] half = {2.25F, 2.0F, 1.2F, 0.3F};
+        float[] pink = {1.3F, 1.1F, 0.4F}; // the inside stops below the tip
+        float front = -0.6F, back = 0.6F;
+        int rows = half.length - 1;
+
+        CatMesh mesh = new CatMesh(rows * 4 + (pink.length - 1) * 2 + 1);
+        for (int r = 0; r < rows; r++) {
+            float y0 = -height[r], y1 = -height[r + 1], w0 = half[r], w1 = half[r + 1];
+            if (r < pink.length - 1) {
+                float p0 = pink[r], p1 = pink[r + 1];
+                mesh.quad(FUR, -w0, y0, front, -p0, y0, front, -p1, y1, front, -w1, y1, front);
+                mesh.quad(PINK, -p0, y0, front, p0, y0, front, p1, y1, front, -p1, y1, front);
+                mesh.quad(FUR, p0, y0, front, w0, y0, front, w1, y1, front, p1, y1, front);
+            } else {
+                mesh.quad(FUR, -w0, y0, front, w0, y0, front, w1, y1, front, -w1, y1, front);
             }
+            mesh.quad(FUR, w0, y0, back, -w0, y0, back, -w1, y1, back, w1, y1, back);
+            mesh.quad(FUR, w0, y0, front, w0, y0, back, w1, y1, back, w1, y1, front);
+            mesh.quad(FUR, -w0, y0, back, -w0, y0, front, -w1, y1, front, -w1, y1, back);
         }
+        float top = -height[rows], tip = half[rows];
+        mesh.quad(FUR, -tip, top, front, tip, top, front, tip, top, back, -tip, top, back);
         return mesh;
     }
 
-    private void earVertex(float across, float up, boolean back) {
-        float[] p = earPoint(across, up, back);
-        // The normal comes from two tiny steps along the surface.
-        float e = 0.02F;
-        float[] a = earPoint(across - e, up, back), b = earPoint(across + e, up, back);
-        float[] c = earPoint(across, Math.max(0.0F, up - e), back), d = earPoint(across, Math.min(0.985F, up + e), back);
-        float ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
-        float vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2];
-        float nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-        float length = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
-        if (length < 1.0E-6F) {
-            nx = ny = 0.0F;
-            nz = length = 1.0F;
-        }
-        float sign = (nz > 0) == back ? 1.0F : -1.0F; // front faces -z, back faces +z
-        add(p, sign * nx / length, sign * ny / length, sign * nz / length,
-                (8 + p[0] * 2) / 64.0F, (12 + p[1] * 2) / 64.0F);
-    }
-
-    /** @param across -1 to 1 between the edges, @param up 0 at the head to 1 at the tip */
-    private static float[] earPoint(float across, float up, boolean back) {
-        float half = EAR_HALF_WIDTH * (float) Math.pow(Math.max(0.0, 1.0 - Math.pow(up, 1.45)), 0.78);
-        float bowl = Math.max(0.0F, 1.0F - across * across) * (1.0F - 0.75F * up);
-        return new float[] {across * half, -up * EAR_HEIGHT, bowl * (back ? 1.25F : 0.60F)};
-    }
-
-    // --- whiskers -----------------------------------------------------------------------------
-
-    /** Three flat, slightly drooping whiskers for one cheek. @param side 1 = left, -1 = right */
+    /** Two flat whiskers for one cheek: chunky little squares that step along a curve. @param side 1 = left, -1 = right */
     static CatMesh whiskers(int side) {
-        int pieces = 3;
-        CatMesh mesh = new CatMesh(3 * pieces);
-        for (int i = 0; i < 3; i++) {
-            float slope = (i - 1) * 0.24F, start = (i - 1) * 0.55F, length = i == 1 ? 4.6F : 4.1F;
-            for (int k = 0; k < pieces; k++) {
-                mesh.faceColors[mesh.faces++] = WHISKER;
-                float t0 = k / (float) pieces, t1 = (k + 1) / (float) pieces;
-                mesh.whiskerEdge(side, t0, length, start, slope, 1);
-                mesh.whiskerEdge(side, t1, length, start, slope, -1);
+        float[][] steps = {{-0.55F, -0.85F, -0.95F}, {0.45F, 0.75F, 1.15F}};
+        float length = 1.1F, half = 0.2F;
+        CatMesh mesh = new CatMesh(steps.length * 3);
+        for (float[] whisker : steps) {
+            for (int k = 0; k < whisker.length; k++) {
+                float x0 = side * k * length, x1 = side * (k + 1) * length, y = whisker[k];
+                mesh.quad(WHISKER, x0, y + half, 0, x1, y + half, 0, x1, y - half, 0, x0, y - half, 0);
             }
         }
         return mesh;
     }
 
-    private void whiskerEdge(int side, float t, float length, float start, float slope, int direction) {
-        float x = side * t * length;
-        float y = start + slope * t * length + 0.55F * t * t; // droops towards the end
-        float z = 0.9F * t * t; // swept back a little, so they also show from the side
-        float half = 0.11F * (1.0F - 0.65F * t);
-        for (int e = direction; Math.abs(e) <= 1; e -= 2 * direction) {
-            add(new float[] {x, y + e * half, z}, 0.0F, 0.0F, -1.0F, 63 / 64.0F, 63 / 64.0F);
+    /** One flat face. The corners go around it, starting at the bottom. */
+    private void quad(int color, float... p) {
+        faceColors[faces++] = (byte) color;
+        float ax = p[3] - p[0], ay = p[4] - p[1], az = p[5] - p[2];
+        float bx = p[9] - p[0], by = p[10] - p[1], bz = p[11] - p[2];
+        float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+        float length = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+        boolean side = Math.abs(nx) > Math.abs(nz);
+        if (color == WHISKER) { // both cheeks get the same light
+            nx = ny = 0.0F;
+            nz = -length;
         }
-    }
-
-    private void add(float[] p, float nx, float ny, float nz, float u, float v) {
-        float[] vertex = {p[0] / 16.0F, p[1] / 16.0F, p[2] / 16.0F, nx, ny, nz, u, v};
-        System.arraycopy(vertex, 0, vertices, size, STRIDE);
-        size += STRIDE;
+        for (int i = 0; i < 12; i += 3) {
+            // One texture pixel per skin pixel, like the rest of the player. Whiskers use the plain white corner.
+            float u = color == WHISKER ? 63 : 8 + (side ? p[i + 2] : p[i]);
+            float v = color == WHISKER ? 63 : 12 + p[i + 1];
+            float[] vertex = {p[i] / 16, p[i + 1] / 16, p[i + 2] / 16, nx / length, ny / length, nz / length, u / 64, v / 64};
+            System.arraycopy(vertex, 0, vertices, size, STRIDE);
+            size += STRIDE;
+        }
     }
 }

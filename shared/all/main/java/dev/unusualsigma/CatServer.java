@@ -16,6 +16,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 
@@ -63,12 +64,12 @@ public final class CatServer {
         }
         cat.state = state;
         broadcast(player.server, id, state);
-        updateNightVision(player, state);
+        apply(player, state);
     }
 
     public static void forget(ServerPlayer player) {
         if (CATS.remove(player.getUUID()) == null) return;
-        updateNightVision(player, CatState.OFF);
+        apply(player, CatState.OFF);
         broadcast(player.server, player.getUUID(), CatState.OFF);
     }
 
@@ -85,9 +86,29 @@ public final class CatServer {
     public static void tick(MinecraftServer server) {
         if (CATS.isEmpty() || server.getTickCount() % 20 != 0) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            Cat cat = CATS.get(player.getUUID());
-            if (cat != null) updateNightVision(player, cat.state);
+            refresh(player);
         }
+    }
+
+    /** Makes sure a catgirl still has her abilities, for example after respawning or drinking milk. */
+    public static void refresh(ServerPlayer player) {
+        Cat cat = CATS.get(player.getUUID());
+        if (cat != null) apply(player, cat.state);
+    }
+
+    private static void apply(ServerPlayer player, CatState state) {
+        updateBody(player, state.catgirl());
+        updateNightVision(player, state);
+    }
+
+    // --- fast but fragile ---------------------------------------------------------------------
+
+    private static void updateBody(ServerPlayer player, boolean catgirl) {
+        SigmaConfig config = SigmaConfig.get();
+        // These modifiers are never saved with the player, so nothing is left behind without the mod.
+        Platform.modify(player, Attributes.MOVEMENT_SPEED, catgirl ? config.speedBonus : 0.0, true);
+        Platform.modify(player, Attributes.MAX_HEALTH, catgirl ? -2.0 * Math.min(config.heartsLost, 9) : 0.0, false);
+        if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
     }
 
     // --- night vision -------------------------------------------------------------------------

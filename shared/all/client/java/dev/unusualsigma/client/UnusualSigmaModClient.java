@@ -1,6 +1,7 @@
 package dev.unusualsigma.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.unusualsigma.CatServer;
 import dev.unusualsigma.CatState;
@@ -51,6 +52,8 @@ public final class UnusualSigmaModClient implements ClientModInitializer {
                     c.getSource().sendFeedback(toggleNightVision());
                     return 1;
                 }))
+                .then(literal("jiggle").then(argument("amount", FloatArgumentType.floatArg(0.0F, CatState.MAX_JIGGLE))
+                        .executes(c -> setJiggle(c.getSource(), FloatArgumentType.getFloat(c, "amount")))))
                 .then(literal("color").then(argument("color", StringArgumentType.greedyString())
                         .suggests((c, suggestions) -> suggestions.suggest("auto").suggest("#ff88cc").buildFuture())
                         .executes(c -> setColor(c.getSource(), StringArgumentType.getString(c, "color")))))));
@@ -114,6 +117,13 @@ public final class UnusualSigmaModClient implements ClientModInitializer {
         SigmaConfig.get().furColor = text;
         changed();
         source.sendFeedback(Component.translatable("message.unusualsigmamod.color." + (auto ? "auto" : "set"), text));
+        return 1;
+    }
+
+    private static int setJiggle(FabricClientCommandSource source, float amount) {
+        SigmaConfig.get().jiggle = amount;
+        changed();
+        source.sendFeedback(Component.translatable("message.unusualsigmamod.jiggle", amount));
         return 1;
     }
 

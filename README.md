@@ -10,12 +10,16 @@ whiskers and the instincts that come with them.
 - **Ears and a tail with jiggle physics.** They lag, bounce and swing when you run, jump, turn and land.
 - **They act like a real cat's.** Ears flick, and flatten when you are hurt. The tail sways, streams behind you when you
   sprint, goes low when you sneak and puffs up when something scares you.
+- **Fast but fragile.** Catgirls are 20% faster and have 8 hearts instead of 10.
 - **Your own hair colour.** The fur copies the hair on your skin, whatever skin you use. HD skins work too.
+- **Glowing eyes.** The darker it gets, the more your eyes shine, in your own eye colour.
 - **Flat little whiskers** that pick a colour you can see on your face.
 - **Cat eyes.** Night vision that you can switch on and off.
 - **Biting.** Nom players, villagers and mobs, including mobs from other mods. There is a death message for it.
 - **Raw food.** Raw meat and fish fill you up much more, and raw chicken never makes you sick.
 - **Meowing.** Obviously.
+
+![The same players at night, with glowing eyes](docs/night.png)
 
 ![The ears and tails bouncing while the players hop and turn](docs/jiggle.gif)
 
@@ -33,7 +37,7 @@ whiskers and the instincts that come with them.
 | 1.21.2 | `unusualsigmamod-…+1.21.2.jar` |
 
 **Multiplayer:** the server and the players both need the mod. On a server without it you still see your own ears and
-tail, but biting, meowing, night vision and the raw food bonus are off.
+tail, but the abilities are off.
 
 ## Controls
 
@@ -51,9 +55,10 @@ You can change the keys in Options → Controls.
 | `/catgirl eyes` | Night vision on or off |
 | `/catgirl color #ff88cc` | Pick a fur colour |
 | `/catgirl color auto` | Match your hair again |
+| `/catgirl jiggle 2` | How bouncy you are, from 0 to 3. Other players see it too |
 
-`config/unusualsigmamod.json` also has the bounciness (`jiggle`), and for servers the bite damage, bite cooldown and food
-bonus.
+Servers can change the speed bonus, the lost hearts, the bite damage and cooldown and the food bonus in
+`config/unusualsigmamod.json`.
 
 ## For modders and modpacks
 

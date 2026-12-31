@@ -23,6 +23,7 @@ final class SkinColors {
     static final class Entry {
         int hair = HairColor.FALLBACK;
         int whiskers = HairColor.LIGHT_WHISKERS;
+        EyeFinder.Eyes eyes = EyeFinder.Eyes.NONE;
         private int age = -1;
     }
 
@@ -55,5 +56,6 @@ final class SkinColors {
         GL11.glGetTexImage(GL11.GL_TEXTURE_2D, 0, GL12.GL_BGRA, GL12.GL_UNSIGNED_INT_8_8_8_8_REV, pixels);
         entry.hair = HairColor.find(pixels, width, height);
         entry.whiskers = HairColor.whiskers(pixels, width, height);
+        entry.eyes = EyeFinder.find(pixels, width, height, entry.hair);
     }
 }

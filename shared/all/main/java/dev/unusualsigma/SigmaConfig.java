@@ -23,10 +23,14 @@ public final class SigmaConfig {
     public boolean nightVision = true;
     /** "auto" copies the hair colour of your skin. Anything else is a hex colour such as "#ff88cc". */
     public String furColor = "auto";
-    /** 0 = stiff, 1 = normal, 2 = very bouncy. */
+    /** 0 = stiff, 1 = normal, 3 = silly. */
     public float jiggle = 1.0F;
 
     // Rules. Used by the server (or by your world in singleplayer).
+    /** 0.2 = catgirls are 20% faster. */
+    public float speedBonus = 0.2F;
+    /** The price for being fast: how many of the 10 hearts a catgirl gives up. */
+    public int heartsLost = 2;
     public float biteDamage = 4.0F;
     public int biteCooldownTicks = 12;
     public int biteHungerRestored = 1;
@@ -61,7 +65,7 @@ public final class SigmaConfig {
     }
 
     public CatState toState() {
-        if (state == null) state = new CatState(catgirl, nightVision, parseColor(furColor));
+        if (state == null) state = new CatState(catgirl, nightVision, parseColor(furColor), jiggle);
         return state;
     }
 

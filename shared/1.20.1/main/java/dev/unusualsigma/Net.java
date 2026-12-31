@@ -21,7 +21,7 @@ public final class Net {
 
     static void init() {
         ServerPlayNetworking.registerGlobalReceiver(SETTINGS, (server, player, handler, buf, sender) -> {
-            CatState state = CatState.of(buf.readByte(), buf.readInt());
+            CatState state = CatState.of(buf.readByte(), buf.readInt(), buf.readFloat());
             server.execute(() -> CatServer.update(player, state));
         });
         ServerPlayNetworking.registerGlobalReceiver(ACTION, (server, player, handler, buf, sender) -> {
@@ -37,6 +37,7 @@ public final class Net {
         buf.writeUUID(who);
         buf.writeByte(state.flags());
         buf.writeInt(state.color());
+        buf.writeFloat(state.jiggle());
         ServerPlayNetworking.send(to, STATE, buf);
     }
 }

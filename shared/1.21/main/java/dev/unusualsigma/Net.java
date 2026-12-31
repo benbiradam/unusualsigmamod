@@ -16,6 +16,7 @@ public final class Net {
     private static final StreamCodec<FriendlyByteBuf, CatState> CAT_STATE = StreamCodec.composite(
             ByteBufCodecs.BYTE, CatState::flags,
             ByteBufCodecs.INT, CatState::color,
+            ByteBufCodecs.FLOAT, CatState::jiggle,
             CatState::of);
 
     /** client to server: "this is my cat" */

@@ -9,6 +9,7 @@
   "message.unusualsigmamod.night_vision.off": "Kedi gözleri kapandı -w-",
   "message.unusualsigmamod.color.auto": "Tüylerin yine saçınla aynı renk :3",
   "message.unusualsigmamod.color.set": "Tüylerin artık %s :3",
+  "message.unusualsigmamod.jiggle": "Zıplama gücü artık %s. Boing :3",
   "message.unusualsigmamod.bad_color": "Bu bir renk değil :( Şöyle bir şey dene: #ff88cc",
   "message.unusualsigmamod.no_server": "Bu sunucuda mod yok, burada ısırmak yok :(",
   "death.attack.unusualsigmamod.bite": "%1$s, %2$s tarafından ısırıldı :3",

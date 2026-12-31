@@ -7,8 +7,10 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.level.LightLayer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,10 +32,17 @@ final class Cats {
         final CatPhysics physics;
         int color;
         int whiskerColor;
+        EyeFinder.Eyes eyes = EyeFinder.Eyes.NONE;
+        private float glow, lastGlow;
         private int lastSeen;
 
         private Cat(int seed) {
             physics = new CatPhysics(seed);
+        }
+
+        /** How strongly the eyes shine: 0 in daylight, 1 in the dark. */
+        float glow(float partial) {
+            return lastGlow + (glow - lastGlow) * partial;
         }
     }
 
@@ -72,10 +81,22 @@ final class Cats {
             SkinColors.Entry skin = SkinColors.get(ClientPlatform.skin(player));
             cat.color = state.color() != CatState.AUTO_COLOR ? state.color() : skin.hair;
             cat.whiskerColor = skin.whiskers;
+            cat.eyes = skin.eyes;
+            cat.lastGlow = cat.glow;
+            cat.glow += (darkness(level, player) - cat.glow) * 0.15F;
             readMotion(player);
+            MOTION.jiggle = Mth.clamp(state.jiggle(), 0.0F, CatState.MAX_JIGGLE);
             cat.physics.tick(MOTION);
         }
         VISIBLE.values().removeIf(cat -> cat.lastSeen != now);
+    }
+
+    private static float darkness(ClientLevel level, AbstractClientPlayer player) {
+        if (player.isSleeping()) return 0.0F; // eyes closed
+        BlockPos head = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+        float sky = level.getBrightness(LightLayer.SKY, head) * level.getSkyDarken(1.0F);
+        float light = Math.max(sky, level.getBrightness(LightLayer.BLOCK, head));
+        return Mth.clamp((8.0F - light) / 5.0F, 0.0F, 1.0F);
     }
 
     private static void readMotion(AbstractClientPlayer player) {
@@ -94,7 +115,6 @@ final class Cats {
         m.strideAmount = Math.min(1.0F, player.walkAnimation.speed());
         m.hurt = player.hurtTime > 0;
         m.weak = player.getHealth() <= 6.0F;
-        m.jiggle = Mth.clamp(SigmaConfig.get().jiggle, 0.0F, 3.0F);
 
         Pose pose = player.getPose();
         if (pose == Pose.SLEEPING) m.pose = CatPhysics.Pose.SLEEPING;

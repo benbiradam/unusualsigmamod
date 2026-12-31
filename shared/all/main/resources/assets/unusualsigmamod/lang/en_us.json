@@ -9,6 +9,7 @@
   "message.unusualsigmamod.night_vision.off": "Cat eyes closed -w-",
   "message.unusualsigmamod.color.auto": "Your fur matches your hair again :3",
   "message.unusualsigmamod.color.set": "Your fur is now %s :3",
+  "message.unusualsigmamod.jiggle": "Jiggle set to %s. Boing :3",
   "message.unusualsigmamod.bad_color": "That is not a colour :( Try something like #ff88cc",
   "message.unusualsigmamod.no_server": "This server doesn't have the mod, so no nibbling here :(",
   "death.attack.unusualsigmamod.bite": "%1$s got nommed by %2$s :3",

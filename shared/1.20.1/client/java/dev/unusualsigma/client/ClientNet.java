@@ -14,7 +14,7 @@ final class ClientNet {
     static void init() {
         ClientPlayNetworking.registerGlobalReceiver(Net.STATE, (client, handler, buf, sender) -> {
             UUID player = buf.readUUID();
-            CatState state = CatState.of(buf.readByte(), buf.readInt());
+            CatState state = CatState.of(buf.readByte(), buf.readInt(), buf.readFloat());
             client.execute(() -> Cats.setState(player, state));
         });
     }
@@ -28,6 +28,7 @@ final class ClientNet {
         FriendlyByteBuf buf = PacketByteBufs.create();
         buf.writeByte(state.flags());
         buf.writeInt(state.color());
+        buf.writeFloat(state.jiggle());
         ClientPlayNetworking.send(Net.SETTINGS, buf);
     }
 
